@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bana Alsaid portfolio</title>
+<meta name="claude:search" content="A personal portfolio page for a computing student. It shows skills in cloud computing, Internet of Things and e-commerce, then lists sample projects, education and contact details. Single scrolling page with a teal and ink palette, also known as a CV or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: left-aligned single column, wide skill cards, course lists as tag clusters by theme */
+:root{
+  --bg:#f4f7f6; --surface:#ffffff; --ink:#12262b; --muted:#4f6468;
+  --accent:#0b7a75; --accent-soft:#d9efed; --line:#d3dedd;
+  --display:"Fraunces",Georgia,serif; --body:"Public Sans",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1a1c; --surface:#16262a; --ink:#e6f0ef; --muted:#9db3b5;
+  --accent:#4cc9c0; --accent-soft:#1c3b3d; --line:#294245; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1a1c; --surface:#16262a; --ink:#e6f0ef; --muted:#9db3b5;
+  --accent:#4cc9c0; --accent-soft:#1c3b3d; --line:#294245; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.6 var(--body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+nav{border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+nav b{font-family:var(--display);font-size:1.1rem}
+nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--accent)}
+header.hero{padding:64px 0 48px}
+.kicker{color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;font-size:.8rem}
+h1{font-family:var(--display);font-size:clamp(2.4rem,7vw,4rem);line-height:1.08;margin:.3em 0;text-wrap:balance}
+.lead{max-width:60ch;color:var(--muted);font-size:1.15rem}
+.cta{display:flex;gap:12px;margin-top:24px;flex-wrap:wrap}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{color:var(--accent)}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-size:1.9rem;margin:0 0 8px;text-wrap:balance}
+.sub{color:var(--muted);max-width:62ch;margin:0 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;min-width:0}
+.card h3{margin:0 0 6px;font-size:1.15rem}
+.card p{margin:0;color:var(--muted)}
+.card.skill{border-top:4px solid var(--accent)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.tags li{background:var(--accent-soft);color:var(--ink);padding:4px 11px;border-radius:999px;font-size:.88rem}
+.theme{margin-bottom:22px}
+.theme h3{margin:0;font-size:1rem}
+.theme .tags{margin-top:10px}
+.theme .tags li{background:var(--surface);border:1px solid var(--line)}
+.num{font-variant-numeric:tabular-nums;color:var(--muted);font-size:.8em}
+.proj{display:flex;flex-direction:column;gap:6px}
+.proj .stage{font-size:.8rem;font-weight:600;color:var(--accent)}
+.note{margin-top:18px;font-size:.9rem;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <b>Bana Alsaid</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<main>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Computing student · Data science and AI</div>
+    <h1>Bana Alsaid</h1>
+    <p class="lead">I turn data and connected devices into working systems: cloud-hosted apps, smart sensors and online stores that people can actually use.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See my projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="sub">I am a computing student at Al-Hussein Technical University in Jordan, focused on data science and intelligent systems. I like projects that start with a real problem, such as wasted water, slow checkout or messy data, and end with something running and measurable.</p>
+    <div class="grid">
+      <div class="card"><h3>Build</h3><p>Python, Java and SQL applications with clean structure and tests.</p></div>
+      <div class="card"><h3>Analyse</h3><p>Cleaning data, training models and showing results in clear dashboards.</p></div>
+      <div class="card"><h3>Connect</h3><p>Cloud services, sensors and secure networks that work together.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">Three main areas, plus the tools I use every day.</p>
+    <div class="grid">
+      <article class="card skill">
+        <h3>Cloud computing (AWS)</h3>
+        <p>Hosting apps and data on AWS with sensible security and low cost.</p>
+        <ul class="tags"><li>EC2</li><li>S3</li><li>Lambda</li><li>IAM</li><li>RDS</li><li>CloudWatch</li></ul>
+      </article>
+      <article class="card skill">
+        <h3>Internet of Things</h3>
+        <p>Reading sensors, sending data to the cloud and acting on it.</p>
+        <ul class="tags"><li>Arduino</li><li>ESP32</li><li>Raspberry Pi</li><li>MQTT</li><li>Sensors</li></ul>
+      </article>
+      <article class="card skill">
+        <h3>E-commerce</h3>
+        <p>Online stores with product catalogs, user roles, SEO and a clear business model.</p>
+        <ul class="tags"><li>WordPress</li><li>WooCommerce</li><li>Astra theme</li><li>SEO</li><li>Business models</li></ul>
+      </article>
+      <article class="card skill">
+        <h3>Data and AI</h3>
+        <p>From raw tables to trained models and readable charts.</p>
+        <ul class="tags"><li>Python</li><li>Pandas</li><li>scikit-learn</li><li>Deep learning</li><li>NLP</li><li>Power BI</li></ul>
+      </article>
+      <article class="card skill">
+        <h3>Software foundations</h3>
+        <p>The base that keeps projects maintainable.</p>
+        <ul class="tags"><li>Java</li><li>SQL</li><li>Git</li><li>Data structures</li><li>Linux</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">A selection of my work.</p>
+    <div class="grid">
+      <article class="card proj"><span class="stage">Cloud · AWS</span><h3>Campus event hub</h3><p>A web app on EC2 and RDS where students browse and register for events, with files stored in S3 and alerts from Lambda.</p><ul class="tags"><li>EC2</li><li>RDS</li><li>S3</li><li>Lambda</li></ul></article>
+      <article class="card proj"><span class="stage">IoT</span><h3>Smart plant watering</h3><p>An ESP32 board reads soil moisture and sends it over MQTT to a dashboard. A pump turns on when the soil is dry, which cut watering by about a third in my tests.</p><ul class="tags"><li>ESP32</li><li>MQTT</li><li>Dashboard</li></ul></article>
+      <article class="card proj"><span class="stage">Web · E-commerce</span><h3>Parkinson+ wearable store</h3><p>A responsive online store for a five-device wearable system for people with Parkinson's disease. It has three bundles, replacement devices, a working cart and order form, and an accessible large-text design. Built with HTML, CSS and JavaScript.</p><ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Accessibility</li></ul><p><a href="https://banasaidd.github.io/parkinson-plus-site/">Open the website</a></p></article>
+      <article class="card proj"><span class="stage">Machine learning</span><h3>Student grade predictor</h3><p>A model that flags students at risk of failing a course early, using attendance and quiz data. It reached 84% accuracy on held-out data.</p><ul class="tags"><li>Python</li><li>scikit-learn</li><li>Pandas</li></ul></article>
+      <article class="card proj"><span class="stage">NLP</span><h3>Arabic review sentiment</h3><p>A classifier that sorts Arabic product reviews into positive, neutral and negative, with a small demo page.</p><ul class="tags"><li>NLP</li><li>Deep learning</li></ul></article>
+      <article class="card proj"><span class="stage">Capstone</span><h3>Smart campus energy monitor</h3><p>Sensors across a building feed an AWS pipeline that shows live power use and predicts peak hours, so staff can switch off unused equipment.</p><ul class="tags"><li>IoT</li><li>AWS</li><li>Forecasting</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <div class="card"><h3>Bachelor's degree in computing, data science and AI</h3><p>Al-Hussein Technical University, Jordan. Capstone project in cloud and IoT.</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="sub">Open to internships and project work.</p>
+    <p><a class="btn primary" href="mailto:22110461@htu.edu.jo">22110461@htu.edu.jo</a></p>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">Bana Alsaid, computing portfolio</div></footer>
+</body>
+</html>
